@@ -1,0 +1,6 @@
+{
+  "name": "Kenya Safari Tours",
+  "description": "Premium Kenya safari tours and holidays. Crafting unforgettable luxury experiences with local expertise and sustainable practices.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
