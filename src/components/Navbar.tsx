@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone, Compass } from 'lucide-react';
 
-export function Navbar({ isBookingPage = false }: { isBookingPage?: boolean }) {
+export function Navbar({ isBookingPage = false, isDashboard = false }: { isBookingPage?: boolean, isDashboard?: boolean }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -13,18 +13,19 @@ export function Navbar({ isBookingPage = false }: { isBookingPage?: boolean }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = isBookingPage ? (
-    <a href="#" className={`text-sm font-medium hover:text-amber-600 transition-colors ${isScrolled || isBookingPage ? 'text-stone-600' : 'text-stone-200'}`}>Back to Home</a>
+  const navLinks = isBookingPage || isDashboard ? (
+    <a href="#" className={`text-sm font-medium hover:text-amber-600 transition-colors ${isScrolled || isBookingPage || isDashboard ? 'text-stone-600' : 'text-stone-200'}`}>Back to Home</a>
   ) : (
     <>
       <a href="#experiences" className={`text-sm font-medium hover:text-amber-600 transition-colors ${isScrolled ? 'text-stone-600' : 'text-stone-200'}`}>Experiences</a>
       <a href="#about" className={`text-sm font-medium hover:text-amber-600 transition-colors ${isScrolled ? 'text-stone-600' : 'text-stone-200'}`}>The Difference</a>
       <a href="#contact" className={`text-sm font-medium hover:text-amber-600 transition-colors ${isScrolled ? 'text-stone-600' : 'text-stone-200'}`}>Contact</a>
+      <a href="#dashboard" className={`text-sm font-medium hover:text-amber-600 transition-colors ${isScrolled ? 'text-stone-600' : 'text-stone-200'}`}>Admin Portal</a>
     </>
   );
 
-  const isDarkText = isScrolled || isBookingPage;
-  const navBg = isBookingPage 
+  const isDarkText = isScrolled || isBookingPage || isDashboard;
+  const navBg = (isBookingPage || isDashboard)
     ? 'bg-stone-50 border-b border-stone-200 py-4' 
     : (isScrolled ? 'bg-stone-50/95 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6');
 
@@ -66,20 +67,21 @@ export function Navbar({ isBookingPage = false }: { isBookingPage?: boolean }) {
       {mobileMenuOpen && (
         <div className="md:hidden absolute top-full left-0 w-full bg-stone-50 shadow-lg border-t border-stone-200">
           <div className="px-4 pt-2 pb-6 space-y-4">
-            {isBookingPage ? (
+            {isBookingPage || isDashboard ? (
               <a href="#" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-base font-medium text-stone-900">Back to Home</a>
             ) : (
               <>
                 <a href="#experiences" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-base font-medium text-stone-900">Experiences</a>
                 <a href="#about" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-base font-medium text-stone-900">The Difference</a>
                 <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-base font-medium text-stone-900">Contact</a>
+                <a href="#dashboard" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-base font-medium text-stone-900">Admin Portal</a>
               </>
             )}
             <div className="px-3 py-2 flex items-center space-x-2 text-amber-700 font-semibold">
               <Phone className="w-5 h-5" />
               <span>0741371780</span>
             </div>
-            {!isBookingPage && (
+            {!(isBookingPage || isDashboard) && (
               <a href="#booking" onClick={() => setMobileMenuOpen(false)} className="block w-full text-center bg-amber-700 text-stone-50 px-6 py-3 rounded-full font-medium">
                 Book Your Safari
               </a>

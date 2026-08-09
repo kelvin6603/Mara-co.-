@@ -3,6 +3,7 @@
   "appId": "1:473839300488:web:50107bdff3279f2665543d",
   "apiKey": "AIzaSyARsYnH_kTViX1U7ivmh4cQZBweDF2T_Sw",
   "authDomain": "amiable-classifier-26pck.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-kelvinmuriukidig-7b97766e-ba7c-4935-bab2-528359c243d1",
   "storageBucket": "amiable-classifier-26pck.firebasestorage.app",
   "messagingSenderId": "473839300488",
   "measurementId": "",

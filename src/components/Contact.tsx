@@ -37,7 +37,7 @@ export function Contact() {
                 <div>
                   <h4 className="text-lg font-bold mb-1">Email Us</h4>
                   <p className="text-stone-400 mb-1">We aim to reply within 2 hours.</p>
-                  <p className="text-xl font-semibold text-stone-100">bookings@maraco.com</p>
+                  <p className="text-xl font-semibold text-stone-100">dreamtouradventures254@gmail.com</p>
                 </div>
               </div>
 

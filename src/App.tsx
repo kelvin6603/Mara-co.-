@@ -7,6 +7,7 @@ import { Gallery } from './components/Gallery';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { BookingPage } from './components/BookingPage';
+import { AdminDashboard } from './components/AdminDashboard';
 import { MessageCircle } from 'lucide-react';
 
 export default function App() {
@@ -17,6 +18,9 @@ export default function App() {
       if (window.location.hash === '#booking') {
         setCurrentPage('booking');
         window.scrollTo(0, 0);
+      } else if (window.location.hash === '#dashboard') {
+        setCurrentPage('dashboard');
+        window.scrollTo(0, 0);
       } else {
         setCurrentPage('home');
       }
@@ -26,6 +30,8 @@ export default function App() {
     // initial check
     if (window.location.hash === '#booking') {
       setCurrentPage('booking');
+    } else if (window.location.hash === '#dashboard') {
+      setCurrentPage('dashboard');
     }
     
     return () => window.removeEventListener('hashchange', handleHashChange);
@@ -33,9 +39,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-stone-50 font-sans text-stone-900 selection:bg-amber-200 selection:text-amber-900">
-      <Navbar isBookingPage={currentPage === 'booking'} />
+      {currentPage !== 'booking' && <Navbar isDashboard={currentPage === 'dashboard'} />}
       {currentPage === 'booking' ? (
         <BookingPage />
+      ) : currentPage === 'dashboard' ? (
+        <AdminDashboard />
       ) : (
         <>
           <Hero />
